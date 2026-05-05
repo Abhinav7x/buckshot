@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buckshot Roulette: Doom Chamber</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main id="shell">
+    <div id="game"></div>
+    <div id="scanlines" aria-hidden="true"></div>
+    <div id="cdn-error" hidden>
+      <h1>ENGINE LINK LOST</h1>
+      <p>Phaser failed to load from the required CDN. Reconnect and reopen this file.</p>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3/dist/phaser.js" onerror="document.getElementById('cdn-error').hidden=false"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <script>
+    window.addEventListener("error", function () {
+      if (!window.Phaser) {
+        document.getElementById("cdn-error").hidden = false;
+      }
+    });
+  </script>
+  <script src="js/utils.js"></script>
+  <script src="js/assets.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/gameState.js"></script>
+  <script src="js/raycaster.js"></script>
+  <script src="js/weaponView.js"></script>
+  <script src="js/scenes/MenuScene.js"></script>
+  <script src="js/scenes/GameScene.js"></script>
+  <script src="js/scenes/GameOverScene.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
